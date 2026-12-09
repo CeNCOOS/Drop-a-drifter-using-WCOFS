@@ -1,0 +1,91 @@
+Parts 1 and 3 would be integrated into a wordpress website
+Part 2 would be on a different server with compute power to run the trajectories
+and also to parse incoming file to prevent malicious intent/hacking
+
+Part 1
+Want a webform for interacting with a data set to allow tracking of drifing
+objects.
+
+Options for defining start/end location of drifters
+
+option 1) allow user to upload a csv with lat, lon, time for each drifter
+Require that the csv file contains a longitude column, latitude column, and date column.
+Max number 20 rows
+option 2) allow user to input upto 20 locations (all would have same start/end time
+depending upon if the drift is forward or backward in time)
+option 3) allow user to click on a map and drop markers for locations of drifters
+option 4) allow user to draw a polygon on map which would be evenly seeded with 
+drifters in side the polygon (max 20 drifters?)
+
+Allow selection of forward or backward propogation of drifters.
+
+Allow start/end time depeding upon the dirction selected above
+
+Allow specification of duration of drift (max forward/backward would be 30 days)
+Allow for drifts less than a day by specifing in hours also.  Min drift would be 3 hours.
+
+Allow the specification of model/dataset to use.
+Outside San Francisco Bay on the westcoast would used:
+West Coast Ocean Forecast model (WCOFS)
+HF Radar 6km data
+HF Radar 2km data if in region
+
+Inside San Francisco Bay use:
+San Francisco Bay Ocean Forecast model (SFBOFS)
+HF Radar 500m data
+
+If using model data allow to have times 2 days beyond present time.
+If using HF data only allow up to last available HF time point
+If a drifter exits the Golden Gate and using model data switch from SFBOFS to WCOFS.
+If going into San Francisco Bay, switch from WCOFS to SFBOFS if using models.
+
+If using HF data retrieve latest time at the time of the request. 
+
+Validate that points selected for drifters are not over land.
+
+Time range can extend beyond these values but drift will stop at these values.
+Define the maxiumum backward time to be 2 years from the present.
+
+Drifters that hit the coast should end their drift.
+
+Range of map California coast with a few hundred kilometers offshore (for map)
+
+Allow for a queue notification and a status bar if possible with software from
+part 2 below. Also let the user know that more drifters and/or longer times will 
+add to the total compute time.
+
+Note that the code will NOT take into account windage, and stokes drift.  These 
+will be "ideal" drifters.
+
+For single points (i.e. n=1) set up an ensemble of points near the starting point
+to show the uncertainty of drifters.  (Specifiy points with in 1km of starting point?)
+
+Let user know that starting velocities at the selected points will be linearly interpolated from
+the model/data field points.
+
+Create JSON file to submit to advection software
+
+Include disclaimer that this code is NOT to be used for search and rescue or any
+mission critical use.  The code is to give a general idea of drift of objects in the
+ocean.  The drifters don't include stokes drift, windage, density of drifters.
+
+end of part 1
+
+Part 2
+Advection software to be determined that can use the model data specified.
+Advection software could be OpenDrift (has issues on curvilinear grids), Parcels 
+(which has its own issues)  
+Code will grab relevant model/data files.
+Note HF Radar data will have to have holes in coverage filled in an appropriate
+manner (DINEOF)
+Ignore windage/stoke drift. 
+Code would likely use some sort of Runga-Kutta 4th order integration scheme
+
+Code will return data file with longitude, latitude, time along each track.
+end of part 2
+Part 3
+
+Plot resulting track on an interactive map.  Tracks should show start and endpoints
+clearly (probably use a colored symbol such as an asterisk).
+Possibly allow highlighting of a track when moused over if multiple tracks.
+Possibly allow track to change color as time progresses temporally.
