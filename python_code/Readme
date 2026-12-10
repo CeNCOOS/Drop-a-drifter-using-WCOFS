@@ -1,1 +1,4 @@
 Python modules for repo.
+
+app.py This code takes the input from the drop_a_drifter.html form and creates JSON file to submit to the compute machine. 
+The code should be running as a service on the webserver so that when a request is submitted it is processed and sent to the compute machine.
