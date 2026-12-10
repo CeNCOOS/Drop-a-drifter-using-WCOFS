@@ -1,1 +1,6 @@
 Other files needed by the project/code (i.e. maps/coastline, logo, etc)
+
+cencoos_log_header.png is the logo for branding on the webpages.
+
+vantomex.geojson is a coastline from Mexico to Canada that has a moderately good resolution.  I would be used for offline plots 
+that don't use the openmap interface.
