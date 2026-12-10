@@ -3,5 +3,9 @@ Python modules for repo.
 app.py This code takes the input from the drop_a_drifter.html form and creates JSON file to submit to the compute machine. 
 The code should be running as a service on the webserver so that when a request is submitted it is processed and sent to the compute machine.
 
+drifter_worker.py This code takes the JSON file from the webserver/app and readys the data for the actual computation.
+
+run_wcofs_drift.py This code is called by drifter_worker.py and runs the drift using oceantraker software and returns the drift tracks.
+
 nc_to_json.py This code takes the output from the compute machine, which is a NetCDF file and reformats the data into a JSON file that is fed to 
 the webserver page trajectory_viewer.html for the user to see the results of the computation.
