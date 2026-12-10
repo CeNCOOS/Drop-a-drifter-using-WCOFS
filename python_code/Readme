@@ -9,3 +9,7 @@ run_wcofs_drift.py This code is called by drifter_worker.py and runs the drift u
 
 nc_to_json.py This code takes the output from the compute machine, which is a NetCDF file and reformats the data into a JSON file that is fed to 
 the webserver page trajectory_viewer.html for the user to see the results of the computation.
+
+ROMS_reader.py is a modification of the oceantracker ROMS_reader that maps the 2-D WCOFS ROMS variable names to the names used by oceantracker.
+It deals with the missing dimensions and variables that would be in a 3-D ROMS file.  Note is can still use 3-D files but WCOFS outputs 
+3-D files only for every 3-hours, but the 2-D files are output for every hour of the day.
